@@ -1,0 +1,21 @@
+{
+  "name": "meetnow",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "web",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w server\" \"npm run dev -w web\"",
+    "build": "npm run build -w web",
+    "android:add": "npx cap add android",
+    "android:sync": "npm run build && npx cap sync android",
+    "android:open": "npx cap open android"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "@capacitor/cli": "^7.0.1",
+    "@capacitor/android": "^7.0.1"
+  }
+}
